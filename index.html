@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Handle Roulette</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Handle Roulette</h1>
+  <p class="tagline">A fresh AdjectiveNoun username, every time.</p>
+
+  <button id="name" class="name" type="button" title="Click to copy" aria-live="polite"></button>
+  <p id="status" class="status" role="status">Click the name to copy it.</p>
+
+  <div class="actions">
+    <button id="generate" type="button" class="primary">Spin again</button>
+    <button id="copy" type="button">Copy</button>
+  </div>
+
+  <details class="options">
+    <summary>Options</summary>
+    <label><input type="checkbox" id="digits"> Add two digits (e.g. IdealSquid42)</label>
+    <label>Maximum length
+      <select id="maxlen">
+        <option value="0">No limit</option>
+        <option value="12">12 characters</option>
+        <option value="15">15 characters</option>
+        <option value="20">20 characters</option>
+      </select>
+    </label>
+  </details>
+
+  <section class="history">
+    <h2>This session</h2>
+    <ol id="history"></ol>
+    <p class="note">Kept in this tab only and forgotten when you close it.</p>
+  </section>
+
+  <footer>
+    <span id="count"></span> No tracking, no cookies, nothing leaves your browser.
+  </footer>
+</main>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
