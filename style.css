@@ -11,7 +11,7 @@ body {
   background: var(--bg); color: var(--fg);
   font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-main { width: min(64rem, 100% - 2rem); padding: 3rem 0; text-align: center; }
+main { width: min(54rem, 100% - 2rem); padding: 3rem 0; text-align: center; }
 h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
 .tagline { margin: .25rem 0 2rem; color: var(--muted); }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -49,7 +49,7 @@ footer { margin-top: 3rem; color: var(--muted); font-size: .8rem; }
 .count input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
 .grid {
   list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 .grid button {
   width: 100%; padding: .7rem .5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card);
@@ -60,5 +60,4 @@ footer { margin-top: 3rem; color: var(--muted); font-size: .8rem; }
 .count-picker { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin-bottom: 1rem; }
 .count-label { font-size: .8rem; color: var(--muted); }
 .count span { padding: .45rem 1.1rem; }
-@media (max-width: 52rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 34rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
