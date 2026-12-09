@@ -7,6 +7,6 @@ Generates a fresh AdjectiveNoun username (IdealSquid, RagingFork, FabulousTeapot
 - No tracking, no cookies, no external requests (enforced by a Content-Security-Policy). History lives in memory only.
 - Edit `words.js` to add or remove words.
 
-Deployed to GitHub Pages by `.github/workflows/pages.yml` (Settings, Pages, Source: **GitHub Actions**).
+Host on GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`.
 
 When you change `app.js`, `style.css` or `words.js`, bump the `?v=` number on their tags in `index.html` so browsers fetch the new version.
