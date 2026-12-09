@@ -30,7 +30,37 @@ function makeName() {
   return null;
 }
 
+const batchSize = () => Number(document.querySelector('input[name="count"]:checked').value);
+
+function cell(text) {
+  const li = document.createElement("li");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = text;
+  b.title = "Click to copy";
+  b.addEventListener("click", () => copy(text));
+  li.append(b);
+  return li;
+}
+
 function generate() {
+  const n = batchSize();
+  const single = n === 1;
+  $("name").hidden = !single;
+  $("copy").hidden = !single;
+  $("grid").hidden = single;
+  if (!single) {
+    const names = new Set();
+    for (let i = 0; names.size < n && i < n * 50; i++) {
+      const name = makeName();
+      if (!name) break;
+      names.add(name);
+    }
+    if (!names.size) { $("status").textContent = "No combination fits that length."; return; }
+    $("grid").replaceChildren(...[...names].map(cell));
+    $("status").textContent = "Click any name to copy it.";
+    return;
+  }
   const name = makeName();
   if (!name) { $("status").textContent = "No combination fits that length."; return; }
   const current = $("name").textContent;
@@ -45,16 +75,7 @@ function generate() {
 
 function renderHistory() {
   const ol = $("history");
-  ol.replaceChildren(...history.map((h) => {
-    const li = document.createElement("li");
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = h;
-    b.title = "Click to copy";
-    b.addEventListener("click", () => copy(h));
-    li.append(b);
-    return li;
-  }));
+  ol.replaceChildren(...history.map(cell));
   $("history").parentElement.hidden = history.length === 0;
 }
 
@@ -77,6 +98,7 @@ $("copy").addEventListener("click", () => copy($("name").textContent));
 $("name").addEventListener("click", () => copy($("name").textContent));
 $("digits").addEventListener("change", generate);
 $("maxlen").addEventListener("change", generate);
+document.querySelectorAll('input[name="count"]').forEach((r) => r.addEventListener("change", generate));
 
 const combos = ADJECTIVES.length * NOUNS.length;
 $("count").textContent = `${combos.toLocaleString("en")} combinations.`;

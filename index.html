@@ -15,9 +15,16 @@
   <p class="tagline">A fresh AdjectiveNoun username, every time.</p>
 
   <button id="name" class="name" type="button" title="Click to copy" aria-live="polite"></button>
+  <ul id="grid" class="grid" hidden></ul>
   <p id="status" class="status" role="status">Click the name to copy it.</p>
 
+
   <div class="actions">
+    <div class="count" role="radiogroup" aria-label="How many">
+      <label><input type="radio" name="count" value="1" checked><span>1</span></label>
+      <label><input type="radio" name="count" value="10"><span>10</span></label>
+      <label><input type="radio" name="count" value="20"><span>20</span></label>
+    </div>
     <button id="generate" type="button" class="primary">Spin again</button>
     <button id="copy" type="button">Copy</button>
   </div>
