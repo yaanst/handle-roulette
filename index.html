@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Handle Roulette</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
@@ -18,13 +18,16 @@
   <ul id="grid" class="grid" hidden></ul>
   <p id="status" class="status" role="status">Click the name to copy it.</p>
 
-
-  <div class="actions">
-    <div class="count" role="radiogroup" aria-label="How many">
+  <div class="count-picker">
+    <span id="count-label" class="count-label">Usernames generated at once</span>
+    <div class="count" role="radiogroup" aria-labelledby="count-label">
       <label><input type="radio" name="count" value="1" checked><span>1</span></label>
       <label><input type="radio" name="count" value="10"><span>10</span></label>
       <label><input type="radio" name="count" value="20"><span>20</span></label>
     </div>
+  </div>
+
+  <div class="actions">
     <button id="generate" type="button" class="primary">Spin again</button>
     <button id="copy" type="button">Copy</button>
   </div>
@@ -52,7 +55,7 @@
     <span id="count"></span> No tracking, no cookies, nothing leaves your browser.
   </footer>
 </main>
-<script src="words.js"></script>
-<script src="app.js"></script>
+<script src="words.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

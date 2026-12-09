@@ -57,3 +57,6 @@ footer { margin-top: 3rem; color: var(--muted); font-size: .8rem; }
 }
 .grid button:hover { border-color: var(--accent); }
 [hidden] { display: none !important; }
+.count-picker { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin-bottom: 1rem; }
+.count-label { font-size: .8rem; color: var(--muted); }
+.count span { padding: .45rem 1.1rem; }

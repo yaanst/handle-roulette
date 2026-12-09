@@ -8,3 +8,5 @@ Generates a fresh AdjectiveNoun username (IdealSquid, RagingFork, FabulousTeapot
 - Edit `words.js` to add or remove words.
 
 Host on GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`.
+
+When you change `app.js`, `style.css` or `words.js`, bump the `?v=` number on their tags in `index.html` so browsers fetch the new version.
