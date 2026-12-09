@@ -61,3 +61,9 @@ footer { margin-top: 3rem; color: var(--muted); font-size: .8rem; }
 .count-label { font-size: .8rem; color: var(--muted); }
 .count span { padding: .45rem 1.1rem; }
 @media (max-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+:root { --ok: #2b8a3e; --ok-bg: #e6f4ea; }
+@media (prefers-color-scheme: dark) { :root { --ok: #69db7c; --ok-bg: #1f3326; } }
+.name, .grid button, .actions button, .history li button { transition: background-color .3s, border-color .3s, color .3s; }
+.copied { border-color: var(--ok) !important; background: var(--ok-bg) !important; color: var(--ok) !important; animation: pop .25s ease-out; }
+.status.copied { background: none !important; font-weight: 600; }
+@keyframes pop { 50% { transform: scale(1.04); } }

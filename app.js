@@ -38,7 +38,7 @@ function cell(text) {
   b.type = "button";
   b.textContent = text;
   b.title = "Click to copy";
-  b.addEventListener("click", () => copy(text));
+  b.addEventListener("click", () => copy(text, b));
   li.append(b);
   return li;
 }
@@ -79,10 +79,27 @@ function renderHistory() {
   $("history").parentElement.hidden = history.length === 0;
 }
 
-async function copy(text) {
+// Briefly mark elements as "copied" so the user sees the copy worked.
+function flash(...els) {
+  for (const el of els) {
+    el.classList.remove("copied");
+    void el.offsetWidth; // restart the animation
+    el.classList.add("copied");
+    clearTimeout(el._copiedTimer);
+    el._copiedTimer = setTimeout(() => el.classList.remove("copied"), 1500);
+  }
+}
+
+async function copy(text, ...els) {
   try {
     await navigator.clipboard.writeText(text);
-    $("status").textContent = `Copied ${text}`;
+    $("status").textContent = `✓ Copied ${text} to the clipboard`;
+    flash($("status"), ...els);
+    if (els.includes($("copy"))) {
+      $("copy").textContent = "Copied ✓";
+      clearTimeout($("copy")._labelTimer);
+      $("copy")._labelTimer = setTimeout(() => { $("copy").textContent = "Copy"; }, 1500);
+    }
   } catch {
     // Fallback: select the text so the user can copy it manually.
     const r = document.createRange();
@@ -94,8 +111,8 @@ async function copy(text) {
 }
 
 $("generate").addEventListener("click", generate);
-$("copy").addEventListener("click", () => copy($("name").textContent));
-$("name").addEventListener("click", () => copy($("name").textContent));
+$("copy").addEventListener("click", () => copy($("name").textContent, $("copy"), $("name")));
+$("name").addEventListener("click", () => copy($("name").textContent, $("copy"), $("name")));
 $("digits").addEventListener("change", generate);
 $("maxlen").addEventListener("change", generate);
 document.querySelectorAll('input[name="count"]').forEach((r) => r.addEventListener("change", generate));
